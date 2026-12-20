@@ -1,0 +1,131 @@
+project:
+  name: Sugar Industry Performance Analysis and Production Optimization System
+  version: 1.0.0
+  model_type: Regression
+  created_at: '2026-12-21T00:13:08.323650'
+  frameworks:
+  - Scikit-learn
+  - TensorFlow
+  - Keras
+dataset:
+  path: C:\Users\sagni\Downloads\Sugar Industry Performance Analysis and Production
+    Optimization System\performance_of_sugar_industry_sugar_season_2020.csv
+  original_rows: 5
+  original_columns: 6
+  original_observations: 4
+  synthetic_observations: 5000
+  combined_observations: 5004
+  training_samples: 4000
+  testing_samples: 1000
+  features:
+  - Factories_Working
+  - Crushing_Capacity
+  - Cane_Crushed
+  - Recovery_Rate
+  - Crushing_Per_Factory
+  - Capacity_Per_Factory
+  - Equivalent_Crushing_Days
+  - Region_Code
+  target: Sugar_Production
+  target_unit: Lakh Metric Tonnes
+  regions:
+  - Tamil Nadu
+  - All India
+  original_years:
+  - 2017-18
+  - 2018-19
+  training_data_type: Synthetic
+  synthetic_data_used: true
+  limitation: Only four original region-year observations are available. Synthetic
+    scenarios are used for demonstration. Reported metrics do not establish real-world
+    accuracy.
+synthetic_generation:
+  number_of_samples: 5000
+  factory_multiplier_range:
+  - 0.85
+  - 1.15
+  capacity_multiplier_range:
+  - 0.85
+  - 1.15
+  cane_multiplier_range:
+  - 0.75
+  - 1.25
+  recovery_rate_range:
+  - 6.0
+  - 14.0
+  recovery_noise_std: 0.65
+  measurement_noise_std: 0.005
+  production_formula: Cane_Crushed * Recovery_Rate / 100
+preprocessing:
+  missing_value_handling: Drop invalid original observations
+  feature_scaling: StandardScaler
+  ann_target_scaling: StandardScaler
+  region_encoding:
+    Tamil Nadu: 0
+    All India: 1
+training:
+  random_state: 42
+  test_size: 0.2
+  epochs: 150
+  epochs_completed: 23
+  batch_size: 32
+  learning_rate: 0.001
+  validation_split: 0.2
+random_forest:
+  n_estimators: 300
+  max_depth: 20
+  min_samples_split: 4
+  min_samples_leaf: 2
+  max_features: 1.0
+artificial_neural_network:
+  input_neurons: 8
+  hidden_layers:
+  - 128
+  - 64
+  - 32
+  - 16
+  output_neurons: 1
+  hidden_activation: relu
+  output_activation: linear
+  optimizer: Adam
+  loss: mean_squared_error
+  dropout_rate: 0.1
+  early_stopping_patience: 20
+performance:
+  evaluation_data: Synthetic held-out test set
+  random_forest:
+    Model: Random Forest
+    MAE: 1.0497775313256446
+    MSE: 4.0451661546925495
+    RMSE: 2.011259842658961
+    R2_Score: 0.9998470997219268
+    MAPE_Percentage: 0.6616225290514738
+  artificial_neural_network:
+    Model: Artificial Neural Network
+    MAE: 6.259323305247759
+    MSE: 57.261673203823605
+    RMSE: 7.567144322914927
+    R2_Score: 0.9978356078783941
+    MAPE_Percentage: 27.3795676501466
+  physical_formula:
+    Model: Physical Formula Baseline
+    MAE: 0.6641643979054704
+    MSE: 1.3807321466798785
+    RMSE: 1.1750455934472834
+    R2_Score: 0.9999478107150365
+    MAPE_Percentage: 0.4028676546124741
+  best_method: Physical Formula Baseline
+optimization:
+  baseline_ai: true
+  ais_implemented: false
+  pso_implemented: false
+  future_objective: Maximize feasible sugar production
+output_files:
+  h5: C:\Users\sagni\Downloads\Sugar Industry Performance Analysis and Production
+    Optimization System\model.h5
+  pkl: C:\Users\sagni\Downloads\Sugar Industry Performance Analysis and Production
+    Optimization System\model.pkl
+  yaml: C:\Users\sagni\Downloads\Sugar Industry Performance Analysis and Production
+    Optimization System\config.yaml
+  json: C:\Users\sagni\Downloads\Sugar Industry Performance Analysis and Production
+    Optimization System\config.json

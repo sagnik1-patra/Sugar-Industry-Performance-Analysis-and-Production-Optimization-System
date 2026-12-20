@@ -1,0 +1,5 @@
+Region_Year,Region,Original_Cane_Crushed,Optimized_Cane_Crushed,Original_Recovery_Rate,Optimized_Recovery_Rate,Reported_Production,Formula_Baseline_Production,PSO_Optimized_Production,Potential_Production_Increase,Potential_Improvement_Percentage,Cane_Improvement_Budget,Recovery_Improvement_Budget,Scenario_Type
+Tamil Nadu (2017-18),Tamil Nadu,81.43000000,89.57300000,8.64000000,8.64000000,7.00000000,7.03555200,7.73910720,0.70355520,10.00000000,1.00000000,0.00000000,Hypothetical constrained optimization
+Tamil Nadu (2018-19),Tamil Nadu,108.54000000,119.39400000,8.80000000,8.80000000,9.55000000,9.55152000,10.50667200,0.95515200,10.00000000,1.00000000,0.00000000,Hypothetical constrained optimization
+All India Provisional (2017-18),All India,3024.27000000,3326.69700000,10.74000000,10.74000000,324.79000000,324.80659800,357.28725780,32.48065980,10.00000000,1.00000000,0.00000000,Hypothetical constrained optimization
+All India (2018-19),All India,3012.00000000,3313.20000000,11.01000000,11.01000000,331.62000000,331.62120000,364.78332000,33.16212000,10.00000000,1.00000000,0.00000000,Hypothetical constrained optimization

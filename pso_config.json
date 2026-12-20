@@ -1,0 +1,127 @@
+{
+    "project": {
+        "name": "Sugar Industry Performance Analysis and Production Optimization System",
+        "version": "1.0.0",
+        "algorithm": "Particle Swarm Optimization",
+        "created_at": "2026-12-21T00:20:52.786239"
+    },
+    "dataset": {
+        "path": "C:\\Users\\sagni\\Downloads\\Sugar Industry Performance Analysis and Production Optimization System\\performance_of_sugar_industry_sugar_season_2020.csv",
+        "original_observations": 4,
+        "synthetic_observations": 5000,
+        "features": [
+            "Factories_Working",
+            "Crushing_Capacity",
+            "Cane_Crushed",
+            "Recovery_Rate",
+            "Crushing_Per_Factory",
+            "Capacity_Per_Factory",
+            "Equivalent_Crushing_Days",
+            "Region_Code"
+        ],
+        "target": "Sugar_Production",
+        "target_unit": "Lakh MT",
+        "synthetic_data_used": true,
+        "limitation": "Only four original region-year observations are available. Synthetic evaluation does not establish real-world predictive accuracy."
+    },
+    "training": {
+        "random_state": 42,
+        "pso_random_state": 123,
+        "test_size": 0.2,
+        "training_samples": 3200,
+        "validation_samples": 800,
+        "testing_samples": 1000,
+        "feature_scaling": "StandardScaler",
+        "target_scaling": "StandardScaler"
+    },
+    "pso_parameters": {
+        "swarm_size": 40,
+        "iterations": 100,
+        "maximum_inertia_weight": 0.9,
+        "minimum_inertia_weight": 0.4,
+        "cognitive_coefficient": 1.5,
+        "social_coefficient": 1.5,
+        "position_min": -5.0,
+        "position_max": 5.0,
+        "maximum_velocity": 0.5,
+        "particle_dimension": 289,
+        "fitness_function": "Scaled MSE + L2 regularization",
+        "best_training_loss": 0.004702591077785022,
+        "best_validation_loss": 0.00512606143495,
+        "model_selection": "Validation loss"
+    },
+    "neural_network": {
+        "input_neurons": 8,
+        "hidden_layers": [
+            16,
+            8
+        ],
+        "output_neurons": 1,
+        "hidden_activation": "relu",
+        "output_activation": "linear",
+        "weight_optimization": "PSO",
+        "gradient_training": false
+    },
+    "performance": {
+        "pso": {
+            "Model": "PSO Optimized ANN",
+            "R2_Score": 0.9954695429259762,
+            "R2_Percentage": 99.54695429259762,
+            "MAE": 8.067205926438186,
+            "MSE": 119.8588508279237,
+            "RMSE": 10.948006705694134,
+            "MAPE_Percentage": 36.4815640484049,
+            "Evaluation_Data": "Synthetic Test Set"
+        },
+        "random_forest": {
+            "Model": "Random Forest",
+            "R2_Score": 0.9998185099568676,
+            "R2_Percentage": 99.98185099568676,
+            "MAE": 1.1157207580704862,
+            "MSE": 4.801543784905996,
+            "RMSE": 2.191242520787235,
+            "MAPE_Percentage": 0.7344376905662614,
+            "Evaluation_Data": "Synthetic Test Set"
+        },
+        "physical_formula": {
+            "Model": "Physical Formula",
+            "R2_Score": 0.9999478107150365,
+            "R2_Percentage": 99.99478107150365,
+            "MAE": 0.6641643979054704,
+            "MSE": 1.3807321466798785,
+            "RMSE": 1.1750455934472834,
+            "MAPE_Percentage": 0.4028676546124741,
+            "Evaluation_Data": "Synthetic Test Set"
+        },
+        "evaluation_data": "Synthetic held-out test set"
+    },
+    "production_optimization": {
+        "swarm_size": 30,
+        "iterations": 60,
+        "random_state": 456,
+        "maximum_cane_increase": 0.1,
+        "maximum_recovery_increase_percentage_points": 0.75,
+        "normalized_improvement_budget": 1.0,
+        "objective": "Maximize theoretical sugar production",
+        "production_formula": "Cane_Crushed * Recovery_Rate / 100",
+        "constraints_are_hypothetical": true
+    },
+    "output_files": [
+        "pso_model.h5",
+        "pso_model.pkl",
+        "pso_config.yaml",
+        "pso_config.json",
+        "pso_accuracy_graph.png",
+        "pso_heatmap.png",
+        "pso_comparison_graph.png",
+        "pso_results.csv",
+        "pso_results_graph.png",
+        "pso_predictions.csv",
+        "pso_predictions_graph.png",
+        "pso_convergence_graph.png",
+        "pso_optimization.csv",
+        "pso_optimization_graph.png",
+        "pso_final_comparison.csv",
+        "pso_final_comparison_graph.png"
+    ]
+}

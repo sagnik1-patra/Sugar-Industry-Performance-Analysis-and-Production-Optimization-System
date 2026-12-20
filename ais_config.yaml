@@ -1,0 +1,113 @@
+project:
+  name: Sugar Industry Performance Analysis and Production Optimization System
+  version: 1.0.0
+  algorithm: Artificial Immune System
+  optimization_algorithm: CLONALG
+  created_at: '2026-12-21T00:19:42.236223'
+dataset:
+  path: C:\Users\sagni\Downloads\Sugar Industry Performance Analysis and Production
+    Optimization System\performance_of_sugar_industry_sugar_season_2020.csv
+  original_observations: 4
+  synthetic_observations: 5000
+  features:
+  - Factories_Working
+  - Crushing_Capacity
+  - Cane_Crushed
+  - Recovery_Rate
+  - Crushing_Per_Factory
+  - Capacity_Per_Factory
+  - Equivalent_Crushing_Days
+  - Region_Code
+  target: Sugar_Production
+  target_unit: Lakh MT
+  synthetic_data_used: true
+  limitation: Only four original region-year observations are available. Synthetic
+    evaluation does not establish real-world predictive accuracy.
+training:
+  random_state: 42
+  ais_random_state: 123
+  test_size: 0.2
+  training_samples: 3200
+  validation_samples: 800
+  testing_samples: 1000
+  feature_scaling: StandardScaler
+  target_scaling: StandardScaler
+ais_parameters:
+  population_size: 40
+  generations: 100
+  elite_count: 8
+  clones_per_elite: 6
+  random_replacements: 5
+  mutation_rate: 0.15
+  mutation_strength: 0.2
+  antibody_dimension: 289
+  affinity_function: 1 / (1 + loss)
+  selection: Clonal selection
+  mutation: Affinity-based Gaussian hypermutation
+  memory_selection: Validation loss
+  best_training_loss: 0.006588146168802877
+  best_validation_loss: 0.006759008619769507
+neural_network:
+  input_neurons: 8
+  hidden_layers:
+  - 16
+  - 8
+  output_neurons: 1
+  hidden_activation: relu
+  output_activation: linear
+  weight_optimization: AIS
+  gradient_training: false
+performance:
+  ais:
+    Model: AIS Optimized ANN
+    R2_Score: 0.9945261639685535
+    R2_Percentage: 99.45261639685535
+    MAE: 9.182404630866465
+    MSE: 144.8171090973249
+    RMSE: 12.03399805124319
+    MAPE_Percentage: 38.13116194559271
+    Evaluation_Data: Synthetic Test Set
+  random_forest:
+    Model: Random Forest
+    R2_Score: 0.9998185099568676
+    R2_Percentage: 99.98185099568676
+    MAE: 1.1157207580704855
+    MSE: 4.801543784905994
+    RMSE: 2.1912425207872346
+    MAPE_Percentage: 0.734437690566261
+    Evaluation_Data: Synthetic Test Set
+  physical_formula:
+    Model: Physical Formula
+    R2_Score: 0.9999478107150365
+    R2_Percentage: 99.99478107150365
+    MAE: 0.6641643979054704
+    MSE: 1.3807321466798785
+    RMSE: 1.1750455934472834
+    MAPE_Percentage: 0.4028676546124741
+    Evaluation_Data: Synthetic Test Set
+  evaluation_data: Synthetic held-out test set
+production_optimization:
+  population_size: 30
+  generations: 60
+  random_state: 456
+  maximum_cane_increase: 0.1
+  maximum_recovery_increase_percentage_points: 0.75
+  normalized_improvement_budget: 1.0
+  objective: Maximize theoretical sugar production
+  production_formula: Cane_Crushed * Recovery_Rate / 100
+  constraints_are_hypothetical: true
+output_files:
+- ais_model.h5
+- ais_model.pkl
+- ais_config.yaml
+- ais_config.json
+- ais_accuracy_graph.png
+- ais_heatmap.png
+- ais_comparison_graph.png
+- ais_results.csv
+- ais_results_graph.png
+- ais_predictions.csv
+- ais_predictions_graph.png
+- ais_convergence_graph.png
+- ais_optimization.csv
+- ais_optimization_graph.png
